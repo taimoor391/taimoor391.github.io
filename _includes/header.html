@@ -1,4 +1,10 @@
 <header class="site-header">
-  <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+  <div class="site-header-row">
+    <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav">
+      <a href="{{ "/" | relative_url }}">Posts</a>
+      <a href="{{ "/about/" | relative_url }}">About</a>
+    </nav>
+  </div>
   <p class="site-tagline">{{ site.description }}</p>
 </header>
