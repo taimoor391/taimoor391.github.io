@@ -1,13 +1,23 @@
 ---
 layout: default
 ---
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li class="post-item">
-    <a class="post-item-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <time class="post-item-date" datetime="{{ post.date | date_to_xmlschema }}">
-      {{ post.date | date: "%B %-d, %Y" }}
-    </time>
-  </li>
-  {% endfor %}
-</ul>
+<section class="hero">
+  <div class="wrap wrap-wide">
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="hero-tagline">{{ site.description }}</p>
+  </div>
+</section>
+
+<section class="wrap wrap-wide">
+  <div class="post-grid">
+    {% for post in site.posts %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">
+        {{ post.date | date: "%B %-d, %Y" }}
+      </time>
+      <h2 class="post-card-title">{{ post.title }}</h2>
+      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>

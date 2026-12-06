@@ -4,7 +4,8 @@
   --muted: #6b6b6b;
   --accent: #a0522d;
   --border: #e6e2d8;
-  --max-width: 640px;
+  --card-bg: #ffffff;
+  --hero-bg: #f3efe6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -14,6 +15,8 @@
     --muted: #9a9a9a;
     --accent: #e0a479;
     --border: #2b2b32;
+    --card-bg: #1c1c22;
+    --hero-bg: #1c1a22;
   }
 }
 
@@ -29,19 +32,24 @@ body {
   line-height: 1.6;
 }
 
-.site-header,
-.site-main,
-.site-footer {
-  max-width: var(--max-width);
+.wrap {
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
+.wrap-wide {
+  max-width: 960px;
+}
+
+.wrap-narrow {
+  max-width: 640px;
+}
+
+/* header */
+
 .site-header {
-  padding-top: 3rem;
-  padding-bottom: 1.5rem;
+  padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 2.5rem;
 }
 
 .site-header-row {
@@ -53,7 +61,7 @@ body {
 }
 
 .site-title {
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--fg);
   text-decoration: none;
@@ -61,7 +69,7 @@ body {
 
 .site-nav {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .site-nav a {
@@ -74,56 +82,90 @@ body {
   color: var(--accent);
 }
 
-.page-title {
-  font-size: 1.9rem;
-  margin: 0 0 1.5rem;
-}
+/* hero */
 
-.site-tagline {
-  margin: 0.3rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.site-main {
-  min-height: 50vh;
-}
-
-.post-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.post-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.9rem 0;
+.hero {
+  background: var(--hero-bg);
   border-bottom: 1px solid var(--border);
+  padding: 3.5rem 0;
+  margin-bottom: 2.5rem;
+  text-align: center;
 }
 
-.post-item-title {
-  color: var(--fg);
-  text-decoration: none;
-  font-weight: 500;
+.hero-title {
+  font-size: 2.4rem;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
 }
 
-.post-item-title:hover {
-  color: var(--accent);
-}
-
-.post-item-date {
+.hero-tagline {
+  margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
-  white-space: nowrap;
+  font-size: 1.05rem;
 }
 
-.post-title {
+/* post grid */
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 3rem;
+}
+
+.post-card {
+  display: block;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.post-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.post-card-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-card-title {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.post-card-excerpt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* post / page reading view */
+
+main {
+  display: block;
+}
+
+.wrap-narrow {
+  padding-top: 2.5rem;
+}
+
+.post-title,
+.page-title {
   font-size: 1.9rem;
   margin: 0 0 0.3rem;
   line-height: 1.25;
+}
+
+.page-title {
+  margin-bottom: 1.5rem;
 }
 
 .post-date {
@@ -136,42 +178,52 @@ body {
 .post-content p,
 .post-content ul,
 .post-content ol,
-.post-content blockquote {
+.post-content blockquote,
+.page-content p,
+.page-content ul,
+.page-content ol,
+.page-content blockquote {
   margin: 0 0 1.2rem;
 }
 
-.post-content a {
+.post-content a,
+.page-content a {
   color: var(--accent);
 }
 
-.post-content blockquote {
+.post-content blockquote,
+.page-content blockquote {
   border-left: 3px solid var(--border);
   margin-left: 0;
   padding-left: 1rem;
   color: var(--muted);
 }
 
-.post-content code {
+.post-content code,
+.page-content code {
   background: var(--border);
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   font-size: 0.9em;
 }
 
-.post-content pre {
+.post-content pre,
+.page-content pre {
   background: var(--border);
   padding: 1rem;
   border-radius: 6px;
   overflow-x: auto;
 }
 
-.post-content pre code {
+.post-content pre code,
+.page-content pre code {
   background: none;
   padding: 0;
 }
 
 .back-link {
   margin-top: 2rem;
+  margin-bottom: 3rem;
 }
 
 .back-link a {
@@ -184,8 +236,10 @@ body {
   color: var(--accent);
 }
 
+/* footer */
+
 .site-footer {
-  margin-top: 3.5rem;
+  margin-top: 1rem;
   padding-top: 1.2rem;
   padding-bottom: 2.5rem;
   border-top: 1px solid var(--border);
