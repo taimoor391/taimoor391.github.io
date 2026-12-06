@@ -1,0 +1,16 @@
+title: Taimoor Malik
+description: Random thoughts, written down.
+url: "https://taimoormalik.github.io"
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
