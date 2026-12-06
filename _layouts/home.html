@@ -9,14 +9,16 @@ layout: default
 </section>
 
 <section class="wrap wrap-wide">
+  <h2 class="section-label">Writing</h2>
   <div class="post-grid">
     {% for post in site.posts %}
     <a class="post-card" href="{{ post.url | relative_url }}">
       <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">
-        {{ post.date | date: "%B %-d, %Y" }}
+        {{ post.date | date: "%b %-d, %Y" }}
       </time>
-      <h2 class="post-card-title">{{ post.title }}</h2>
-      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+      <h3 class="post-card-title">{{ post.title }}</h3>
+      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</p>
+      <span class="post-card-more">Read</span>
     </a>
     {% endfor %}
   </div>
