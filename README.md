@@ -1,4 +1,4 @@
-# taimoormalik.github.io
+# taimoor391.github.io
 
 Personal blog, built with Jekyll and hosted on GitHub Pages.
 
